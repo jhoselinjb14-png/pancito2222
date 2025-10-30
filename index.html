@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maquetación con Menú Interactivo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="contenedor">
+  <header class="grisC borderR"><pre>Header</pre></header>
+
+  <main>
+    <nav class="aqua borderR posision marginInf">
+      <pre>Menu</pre>
+      <button onclick="mostrar('queEsCSS')">¿Qué es CSS?</button>
+      <button onclick="mostrar('colores')">Colores</button>
+      <button onclick="mostrar('degradados')">Degradados</button>
+    </nav>
+
+    <section class="grisO posision marginInf" id="contenido">
+      <article class="borderR grisC marginInf" id="queEsCSS">
+        <h2>¿Qué es CSS?</h2>
+        <p>CSS (Cascading Style Sheets) es el lenguaje que se usa para dar estilo a las páginas web: colores, tamaños, márgenes, y posiciones. Permite separar el contenido (HTML) de la presentación visual.</p>
+      </article>
+
+      <article class="borderR aqua marginInf oculto" id="colores">
+        <h2>Colores en CSS</h2>
+        <p>CSS permite aplicar colores usando nombres, códigos hexadecimales (#FF0000), RGB o HSL. Se pueden aplicar a fondos, texto, bordes y mucho más.</p>
+        <div class="ejemploColor">
+          <div class="colorBox rojo">Rojo</div>
+          <div class="colorBox verde">Verde</div>
+          <div class="colorBox azul">Azul</div>
+        </div>
+      </article>
+
+      <article class="borderR grisC marginInf oculto" id="degradados">
+        <h2>Degradados en CSS</h2>
+        <p>Los degradados permiten crear transiciones suaves entre colores. Se pueden hacer lineales o radiales usando <code>background: linear-gradient()</code>.</p>
+        <div class="degradadoBox"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="grisC borderR"><pre>Footer</pre></footer>
+</div>
+
+<script>
+function mostrar(id) {
+  // Oculta todos los artículos
+  const articulos = document.querySelectorAll('section article');
+  articulos.forEach(a => a.classList.add('oculto'));
+
+  // Muestra solo el que corresponde
+  document.getElementById(id).classList.remove('oculto');
+}
+</script>
+</body>
+</html>
